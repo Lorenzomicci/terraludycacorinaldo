@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow">🎲 Ludoteca · Corinaldo (AN)</span>
+    <h1>Terra Ludyca <em>Corinaldo</em></h1>
+    {{ with .Params.intro }}{{ . | markdownify | safeHTML }}{{ end }}
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "calendario/" | relURL }}">📅 Prossime serate</a>
+      <a class="btn btn-secondary" href="https://www.instagram.com/t.l.corinaldo/" target="_blank" rel="noopener">Seguici su Instagram</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="{{ "immagini/1.png" | relURL }}" alt="Illustrazione Terra Ludyca Corinaldo: un orco e una creatura cornuta giocano a carte" width="761" height="952">
+  </div>
+</section>
+{{ .Content }}
+{{ end }}

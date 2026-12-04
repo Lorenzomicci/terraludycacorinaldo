@@ -1,0 +1,20 @@
+{{- /* Galleria di immagini da una cartella di static/. Parametri: dir, ext (regex), label */ -}}
+{{ $items := slice }}
+{{ range os.ReadDir (printf "static/%s" .dir) }}
+  {{ if and (not .IsDir) (findRE $.ext .Name) }}
+    {{ $base := replaceRE `\.[^.]+$` "" .Name }}
+    {{ $key := cond (findRE `^\d+$` $base) (printf "%05s" $base) $base }}
+    {{ $items = $items | append (dict "name" .Name "key" $key) }}
+  {{ end }}
+{{ end }}
+<div class="gallery">
+  {{ range sort $items "key" }}
+    {{ $path := printf "static/%s/%s" $.dir .name }}
+    {{ $url := printf "%s/%s" $.dir .name | relURL }}
+    {{ with images.Config $path }}
+    <a href="{{ $url }}" data-pswp-width="{{ .Width }}" data-pswp-height="{{ .Height }}" target="_blank">
+      <img src="{{ $url }}" alt="{{ $.label }}" loading="lazy" width="{{ .Width }}" height="{{ .Height }}">
+    </a>
+    {{ end }}
+  {{ end }}
+</div>

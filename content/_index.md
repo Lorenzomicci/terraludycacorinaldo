@@ -2,19 +2,16 @@
 title: "Home"
 menu: "main"
 weight: 1
+intro: |
+  Una **ludoteca** nata per diffondere il gioco da tavolo nell'entroterra marchigiano,
+  in tutte le sue forme e per tutti!
 ---
 
-Terra Ludyca Corinaldo
+## Chi siamo {.section-title}
 
-Terra Ludyca Corinaldo è una Ludoteca che nasce con lo scopo di diffondere il gioco da tavolo all'interno dell'entroterra Marchigiano in 
-tutte le sue forme e per tutti!
-Si trova presso la Biblioteca di Corinaldo, le serate variano sempre molto come tematiche, si passa da giochi astratti a wargame
-Hex and counter a videogiochi o giochi di società per tutti
+Ci trovi presso la **Biblioteca di Corinaldo**. Le serate cambiano sempre tema:
+si passa dai giochi astratti ai wargame *hex and counter*, dai videogiochi ai giochi di società per tutti.
 
+## Le nostre serate {.section-title}
 
-Calendario attività (in aggiornamento)
-
-{{< calendarioAtt >}}
-
-
-Made with 💟 by [Caio lente](https://lente.dev/en).
+{{< immaginiHome >}}

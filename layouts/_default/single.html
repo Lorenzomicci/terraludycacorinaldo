@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ if not .Params.menu }}
+<div class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+  <p class="byline">
+    <time datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date | time.Format ":date_long" }}</time>
+    {{ with .Params.author }}· {{ . }}{{ end }}
+  </p>
+</div>
+{{ else }}
+<div class="page-header"><h1>{{ .Title }}</h1></div>
+{{ end }}
+<content>
+  {{ .Content }}
+</content>
+{{ with .GetTerms "tags" }}
+<div class="tags">
+  {{ range . }}<a class="blog-tags" href="{{ .RelPermalink }}">#{{ lower .LinkTitle }}</a>{{ end }}
+</div>
+{{ end }}
+{{ if and (not .Params.hideReply) (not .Params.menu) }}
+{{ with .Site.Params.author.email }}
+<a class="btn btn-secondary reply-link" href='mailto:{{ . }}?subject=Re: {{ default $.Site.Title $.Page.Title }}'>✉️ Scrivici a proposito di questo post</a>
+{{ end }}
+{{ end }}
+{{ end }}
