@@ -1,0 +1,26 @@
+<div class="footer-inner">
+  <div>
+    <p class="footer-brand">Terra Ludyca Corinaldo</p>
+    <p>Ludoteca per diffondere il gioco da tavolo nell'entroterra marchigiano, in tutte le sue forme e per tutti.</p>
+    <p>📍 Biblioteca Comunale di Corinaldo</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/t.l.corinaldo/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      @t.l.corinaldo
+    </a>
+    {{ with .Site.Params.author.email }}
+    <a href="mailto:{{ . }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      {{ . }}
+    </a>
+    {{ end }}
+    <a href="{{ "calendario/" | relURL }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+      Calendario attività
+    </a>
+  </div>
+</div>
+<div class="footer-bottom">
+  © {{ now.Year }} {{ .Site.Copyright }} · Tema basato su <a href="https://github.com/clente/hugo-bearcub" target="_blank" rel="noopener">Bear Cub</a> di Caio Lente
+</div>

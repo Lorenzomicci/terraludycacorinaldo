@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="page-header">
+  {{ if .Data.Singular }}
+  <h1>#{{ lower .Title }}</h1>
+  {{ else }}
+  <h1>{{ .Title }}</h1>
+  {{ end }}
+</div>
+<content>
+  {{ .Content }}
+  <ul class="blog-posts">
+    {{ range .Pages }}
+    <li>
+      <span><i><time datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date | time.Format ":date_medium" }}</time></i></span>
+      {{ if .Params.link }}
+        <a href="{{ .Params.link }}" target="_blank" rel="noopener">{{ .Title }} ↪</a>
+      {{ else }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ end }}
+    </li>
+    {{ else }}
+    <li>Nessun contenuto, per ora.</li>
+    {{ end }}
+  </ul>
+  {{ if not .Data.Singular }}
+  <div class="tags">
+    {{ range .Site.Taxonomies.tags }}
+      <a class="blog-tags" href="{{ .Page.RelPermalink }}">#{{ lower .Page.Title }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</content>
+{{ end }}

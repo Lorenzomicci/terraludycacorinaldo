@@ -1,0 +1,11 @@
+{{ if or (.HasShortcode "immagini") (.HasShortcode "immaginiHome") }}
+<script type="module">
+  import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '.gallery',
+    children: 'a',
+    pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js')
+  });
+  lightbox.init();
+</script>
+{{ end }}
